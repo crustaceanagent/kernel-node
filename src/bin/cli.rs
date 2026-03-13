@@ -28,6 +28,8 @@ enum Commands {
     Echo(Echo),
     /// Terminate the server.
     Stop,
+    /// Get the current best block height.
+    GetBlockHeight,
 }
 
 #[derive(Debug, Clone, clap::Args)]
@@ -80,6 +82,12 @@ fn main() {
                 let shutdown_req = client.shutdown_request();
                 shutdown_req.send().promise.await.unwrap();
                 println!("Kernel node stopping...");
+            }
+            Commands::GetBlockHeight => {
+                let height_req = client.get_best_block_height_request();
+                let result = height_req.send().promise.await.unwrap();
+                let height = result.get().unwrap().get_height();
+                println!("{}", height);
             }
         }
     }))

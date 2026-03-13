@@ -382,7 +382,7 @@ fn main() {
         addr_tx,
         block_tx,
         tip_state,
-        chainman,
+        chainman: chainman.clone(),
         context: Arc::clone(&context),
     };
 
@@ -440,7 +440,7 @@ fn main() {
                             Default::default(),
                         );
                         let client: server::Client =
-                            capnp_rpc::new_client(IpcInterface::new(ipc_shutdown.clone()));
+                            capnp_rpc::new_client(IpcInterface::new(ipc_shutdown.clone(), chainman.clone()));
                         let rpc_system =
                             capnp_rpc::RpcSystem::new(Box::new(network), Some(client.client));
                         tokio::task::spawn_local(rpc_system);

@@ -3,4 +3,5 @@
 interface Server {
     echo @0 (msg :Text) -> (reply :Text);
     shutdown @1 () -> ();
+    getBestBlockHeight @2 () -> (height :UInt64);
 }
