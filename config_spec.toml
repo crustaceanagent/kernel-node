@@ -21,3 +21,9 @@ name = "daemon"
 type = "bool"
 default = "false"
 doc = "Run the server as a daemon"
+
+[[param]]
+name = "prune"
+type = "u64"
+optional = true
+doc = "Prune target size in MiB"

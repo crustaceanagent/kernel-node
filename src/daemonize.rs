@@ -3,7 +3,7 @@ use std::{
     os::fd::IntoRawFd,
 };
 
-const MASK_OCTAL: u32 = 0o027;
+const MASK_OCTAL: u16 = 0o027;
 const DEV_NULL: &str = "/dev/null";
 
 pub struct Daemonize {
